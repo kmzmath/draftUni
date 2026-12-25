@@ -1,5 +1,5 @@
 // Regras puras do jogo: draft, sinergia, formação e simulação da partida. Sem DOM.
-import {ABILITIES,buyAbilities,utilityCost,ultValue} from './abilities.js?v=0a83137a2f';
+import {ABILITIES,buyAbilities,utilityCost,ultValue} from './abilities.js?v=cab5f91a2f';
 export const ROLES = ["Duelist","Initiator","Controller","Sentinel"];
 export const AGENTS = Object.fromEntries(Object.entries({
   Duelist:['Jett','Phoenix','Raze','Neon','Reyna','Yoru','Iso','Waylay'],
@@ -306,15 +306,16 @@ export const isOvertime=round=>round>24;
 // ---------- Jogadas de Efeito ----------
 // Cada time tem PLAYS jogadas por partida. Uma jogada transforma o round em um confronto: um jogador de cada lado,
 // dois atributos, e quem vence o confronto leva o round. Você chama as suas quando quiser (callPlay); o rival usa as
-// dele em rounds sorteados. EVENT_TYPES são os confrontos possíveis; when: lado em que cada um pode acontecer.
+// dele em rounds sorteados. EVENT_TYPES são os confrontos possíveis; when: lado em que cada um pode acontecer; titles:
+// as frases com que ele se anuncia, uma por jogada.
 export const EVENT_TYPES={
-  entry:{label:"ENTRY",title:"Open up the site",stats:['kpr','kast'],when:"Attack"},
-  execute:{label:"EXECUTE",title:"Make the execute work",stats:['apr','kast'],when:"Attack"},
-  postplant:{label:"POST-PLANT",title:"The spike is planted",stats:['acs','mpr'],when:"Attack"},
-  anchor:{label:"ANCHOR",title:"Hold the site",stats:['kast','mpr'],when:"Defense"},
-  retake:{label:'RETAKE',title:"You can still retake it",stats:['apr','swing'],when:"Defense"},
-  duel:{label:"DUEL",title:"One angle, two players",stats:['acs','kpr'],when:null},
-  clutch:{label:"1v1 CLUTCH",title:"One player. One round",stats:['swing','mpr'],when:null}
+  entry:{label:"ENTRY",titles:["Open up the site","Someone has to go in","Win the opening space"],stats:['kpr','kast'],when:"Attack"},
+  execute:{label:"EXECUTE",titles:["Make the execute work","All five onto the site","It's now or never"],stats:['apr','kast'],when:"Attack"},
+  postplant:{label:"POST-PLANT",titles:["The spike is planted","Hold until it blows","Time is on your side"],stats:['acs','mpr'],when:"Attack"},
+  anchor:{label:"ANCHOR",titles:["Hold the site","Nobody gets past here","Hold until help arrives"],stats:['kast','mpr'],when:"Defense"},
+  retake:{label:'RETAKE',titles:["You can still retake it","The spike can't go off","Let's take the site back"],stats:['apr','swing'],when:"Defense"},
+  duel:{label:"DUEL",titles:["One angle, two players","Crosshair to crosshair","Who shoots first?"],stats:['acs','kpr'],when:null},
+  clutch:{label:"1v1 CLUTCH",titles:["One player. One round","You're the last one left","Everyone is watching"],stats:['swing','mpr'],when:null}
 };
 export function compareContest(ours,theirs,keys,ownOvr,enemyOvr,random=Math.random,{edge=false}={}){
   let own=0,enemy=0;
@@ -553,7 +554,10 @@ function openPlay(match,by){
   const options=rehearsed.length?rehearsed:fits;
   const type=weightedSample(options,match.random,key=>(key==='clutch'?.7:1)*(strong.includes(key)?2:1));
   match.plays[by]--;
-  match.pending={type,...EVENT_TYPES[type],round:match.round,side,by,available:availableActors(match)};
+  // The phrase takes turns, one step for each play of the match, so two plays in a row never say the same thing. It
+  // comes from the seed and not from match.random: a draw here would change every round after it.
+  const {titles,...event}=EVENT_TYPES[type],played=match.log.filter(round=>round.event).length;
+  match.pending={type,...event,title:titles[((match.seed>>>0)+played)%titles.length],round:match.round,side,by,available:availableActors(match)};
   return match.pending;
 }
 // Your Jogada de Efeito, on the round about to be played. One play per round, whoever calls it.

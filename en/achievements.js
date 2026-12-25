@@ -3,9 +3,9 @@
 // O que já saiu fica guardado entre as runs como {got:{id:dia}, formations:[...], tosses:n}: o dia em que cada
 // conquista saiu; para a Estrategista, as formações com que o time já venceu; e, para a Moeda viciada, quantos
 // sorteios seguidos o time venceu (ou perdeu, abaixo de zero).
-import * as E from './engine.js?v=0a83137a2f';
-import {lineupSlots,lineupError,PERIODS} from './campaign.js?v=0a83137a2f';
-import {albumSummary} from './album.js?v=0a83137a2f';
+import * as E from './engine.js?v=cab5f91a2f';
+import {lineupSlots,lineupError,PERIODS} from './campaign.js?v=cab5f91a2f';
+import {albumSummary} from './album.js?v=cab5f91a2f';
 
 export const GROUPS = ["Campaign","Match","Power Play","Roster","Album"];
 export const ACHIEVEMENTS = [

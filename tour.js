@@ -59,8 +59,8 @@ export const TOURS = {
   // The scoreboard, the two teams, the squares of the rounds, the abilities and the feed of the round have no step: they
   // speak for themselves.
   'match:board':[
+    {el:'.buys',title:'Chance do round',text:'Cada round é um sorteio, com as chances que esta barra mostra: com 70%, seu time vence cerca de 7 em cada 10 rounds assim. O equipamento define a base; as cartas, a formação e os bônus somam ou tiram pontos. Passe o mouse ou toque na barra para comparar os dois times'},
     {el:'.play-call',title:'Jogada de Efeito',text:'São 3 por partida. Usada no freezetime, ela troca o round por um confronto entre um jogador seu e um do rival: quem vence o confronto leva o round. Guarde para um round que parece perdido ou para um que não pode escapar. O rival também tem as dele'},
-    {el:'.buys',title:'Chance do round',text:'A chance de cada time no round que vai começar. Ela parte do equipamento que cada um leva; as cartas, a formação e os bônus somam ou tiram pontos. Deixe o ponteiro na barra, ou toque nela, para comparar os dois times'},
     {el:'.controls',title:'Ritmo',text:'Começar round inicia o round; durante ele, o mesmo botão pausa. Ao lado fica a velocidade'},
     {el:'.squad.us .cr',more:true,title:'Créditos',text:'Cada jogador paga a própria arma, colete e habilidades. O round rende 3.000 na vitória e de 1.900 a 2.900 na derrota, mais 200 por abate. Quem sobrevive mantém a arma'},
     {el:'.buys p',more:true,title:'Os tipos de compra',text:'Cada time decide a própria compra: guarda os créditos num round que parece perdido e compra tudo quando isso vira o round. Completa: pelo menos quatro com rifle. Forçado: gastou tudo sem conseguir se armar. Parcial e Eco: o time guardou créditos para o round seguinte'},
@@ -85,7 +85,7 @@ export const TOURS = {
     {el:'.band',title:'Estatísticas',text:'O que o seu time já fez, somando todas as runs dos dois modos'}
   ],
   team:[
-    {el:'.crest-stage',title:'O escudo do time',text:'Monte o escudo do seu time: ele aparece no placar e na imagem do resultado. Cada escolha vale na hora'}
+    {el:'.crest-stage',title:'O escudo do time',text:'Monte o escudo do seu time: ele aparece no placar e na imagem do resultado'}
   ],
   feats:[
     {el:'.feat',title:'Conquistas',text:'Quando você consegue um feito, o símbolo acende e o dia fica anotado. Conquistas não dão moedas nem bônus: são só para mostrar'}

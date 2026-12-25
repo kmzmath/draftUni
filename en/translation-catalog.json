@@ -890,6 +890,11 @@
     "file": "app.js"
   },
   {
+    "before": "Escudo salvo",
+    "after": "Crest saved",
+    "file": "app.js"
+  },
+  {
     "before": "entrou na comissão técnica",
     "after": "joined the coaching staff",
     "file": "app.js"
@@ -942,6 +947,11 @@
   {
     "before": ". Escolha quem vai.",
     "after": ". Choose your player.",
+    "file": "app.js"
+  },
+  {
+    "before": "Partida salva",
+    "after": "Match saved",
     "file": "app.js"
   },
   {
@@ -2055,6 +2065,16 @@
     "file": "engine.js"
   },
   {
+    "before": "Alguém tem que entrar",
+    "after": "Someone has to go in",
+    "file": "engine.js"
+  },
+  {
+    "before": "Ganhe o primeiro espaço",
+    "after": "Win the opening space",
+    "file": "engine.js"
+  },
+  {
     "before": "EXECUÇÃO",
     "after": "EXECUTE",
     "file": "engine.js"
@@ -2062,6 +2082,16 @@
   {
     "before": "Faça a execução encaixar",
     "after": "Make the execute work",
+    "file": "engine.js"
+  },
+  {
+    "before": "Todo mundo junto no bomb",
+    "after": "All five onto the site",
+    "file": "engine.js"
+  },
+  {
+    "before": "É agora ou nunca",
+    "after": "It's now or never",
     "file": "engine.js"
   },
   {
@@ -2075,6 +2105,16 @@
     "file": "engine.js"
   },
   {
+    "before": "Segure até detonar",
+    "after": "Hold until it blows",
+    "file": "engine.js"
+  },
+  {
+    "before": "O tempo está do seu lado",
+    "after": "Time is on your side",
+    "file": "engine.js"
+  },
+  {
     "before": "ÂNCORA",
     "after": "ANCHOR",
     "file": "engine.js"
@@ -2085,8 +2125,28 @@
     "file": "engine.js"
   },
   {
+    "before": "Daqui ninguém passa",
+    "after": "Nobody gets past here",
+    "file": "engine.js"
+  },
+  {
+    "before": "Segure até a ajuda chegar",
+    "after": "Hold until help arrives",
+    "file": "engine.js"
+  },
+  {
     "before": "Ainda dá para retomar",
     "after": "You can still retake it",
+    "file": "engine.js"
+  },
+  {
+    "before": "A spike não pode detonar",
+    "after": "The spike can't go off",
+    "file": "engine.js"
+  },
+  {
+    "before": "Bora retomar o bomb",
+    "after": "Let's take the site back",
     "file": "engine.js"
   },
   {
@@ -2100,6 +2160,16 @@
     "file": "engine.js"
   },
   {
+    "before": "Mira contra mira",
+    "after": "Crosshair to crosshair",
+    "file": "engine.js"
+  },
+  {
+    "before": "Quem atira primeiro?",
+    "after": "Who shoots first?",
+    "file": "engine.js"
+  },
+  {
     "before": "CLUTCH 1 x 1",
     "after": "1v1 CLUTCH",
     "file": "engine.js"
@@ -2107,6 +2177,16 @@
   {
     "before": "Um jogador. Um round",
     "after": "One player. One round",
+    "file": "engine.js"
+  },
+  {
+    "before": "Só sobrou você",
+    "after": "You're the last one left",
+    "file": "engine.js"
+  },
+  {
+    "before": "Todo mundo assistindo",
+    "after": "Everyone is watching",
     "file": "engine.js"
   },
   {
@@ -2370,8 +2450,8 @@
     "file": "tour.js"
   },
   {
-    "before": "Possui contrato!",
-    "after": "Contract signed!",
+    "before": "com contrato",
+    "after": "contract signed",
     "file": "screens.js"
   },
   {
@@ -2387,6 +2467,11 @@
   {
     "before": "Equipe de",
     "after": "Teammate of",
+    "file": "screens.js"
+  },
+  {
+    "before": "contrato",
+    "after": "contract",
     "file": "screens.js"
   },
   {
@@ -2985,13 +3070,23 @@
     "file": "screens.js"
   },
   {
-    "before": "Freezetime antes de cada round",
-    "after": "Freezetime before each round",
+    "before": "Ajustes",
+    "after": "Settings",
     "file": "screens.js"
   },
   {
     "before": "Automático",
     "after": "Automatic",
+    "file": "screens.js"
+  },
+  {
+    "before": "Freezetime antes de cada round",
+    "after": "Freezetime before each round",
+    "file": "screens.js"
+  },
+  {
+    "before": "Sair da partida",
+    "after": "Leave match",
     "file": "screens.js"
   },
   {
@@ -3002,11 +3097,6 @@
   {
     "before": "Velocidade",
     "after": "Speed",
-    "file": "screens.js"
-  },
-  {
-    "before": "Ajustes",
-    "after": "Settings",
     "file": "screens.js"
   },
   {
@@ -3312,6 +3402,11 @@
   {
     "before": "Peças do escudo",
     "after": "Crest parts",
+    "file": "screens.js"
+  },
+  {
+    "before": "Salvar",
+    "after": "Save",
     "file": "screens.js"
   },
   {
@@ -3945,6 +4040,11 @@
     "file": "screens.js"
   },
   {
+    "before": "Continuar a atual",
+    "after": "Continue current run",
+    "file": "screens.js"
+  },
+  {
     "before": "Começar no",
     "after": "Start in",
     "file": "screens.js"
@@ -3952,11 +4052,6 @@
   {
     "before": "Começar como",
     "after": "Start as",
-    "file": "screens.js"
-  },
-  {
-    "before": "Continuar a atual",
-    "after": "Continue current run",
     "file": "screens.js"
   },
   {
@@ -4220,18 +4315,18 @@
     "file": "tour.js"
   },
   {
-    "before": "São 3 por partida. Usada no freezetime, ela troca o round por um confronto entre um jogador seu e um do rival: quem vence o confronto leva o round. Guarde para um round que parece perdido ou para um que não pode escapar. O rival também tem as dele",
-    "after": "You get 3 per match. Use one during freezetime to turn the round into a showdown between one of your players and an opponent: whoever wins the showdown wins the round. Save them for rounds that look lost or ones you cannot afford to lose. Your opponent has their own, too",
-    "file": "tour.js"
-  },
-  {
     "before": "Chance do round",
     "after": "Round win chance",
     "file": "tour.js"
   },
   {
-    "before": "A chance de cada time no round que vai começar. Ela parte do equipamento que cada um leva; as cartas, a formação e os bônus somam ou tiram pontos. Deixe o ponteiro na barra, ou toque nela, para comparar os dois times",
-    "after": "Each team's chance of winning the upcoming round. It starts with their equipment; cards, formation and bonuses add or remove percentage points. Hover over the bar or tap it to compare both teams",
+    "before": "Cada round é um sorteio, com as chances que esta barra mostra: com 70%, seu time vence cerca de 7 em cada 10 rounds assim. O equipamento define a base; as cartas, a formação e os bônus somam ou tiram pontos. Passe o mouse ou toque na barra para comparar os dois times",
+    "after": "Every round is a draw, at the odds this bar shows: at 70%, your team wins about 7 in every 10 rounds like it. Equipment sets the base; cards, formation and bonuses add or remove points. Hover over or tap the bar to compare the two teams",
+    "file": "tour.js"
+  },
+  {
+    "before": "São 3 por partida. Usada no freezetime, ela troca o round por um confronto entre um jogador seu e um do rival: quem vence o confronto leva o round. Guarde para um round que parece perdido ou para um que não pode escapar. O rival também tem as dele",
+    "after": "You get 3 per match. Use one during freezetime to turn the round into a showdown between one of your players and an opponent: whoever wins the showdown wins the round. Save them for rounds that look lost or ones you cannot afford to lose. Your opponent has their own, too",
     "file": "tour.js"
   },
   {
@@ -4315,8 +4410,8 @@
     "file": "tour.js"
   },
   {
-    "before": "Monte o escudo do seu time: ele aparece no placar e na imagem do resultado. Cada escolha vale na hora",
-    "after": "Design your team crest: it appears on the scoreboard and in your result image. Each choice takes effect immediately",
+    "before": "Monte o escudo do seu time: ele aparece no placar e na imagem do resultado",
+    "after": "Design your team crest: it appears on the scoreboard and in your result image",
     "file": "tour.js"
   },
   {

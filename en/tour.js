@@ -59,8 +59,8 @@ export const TOURS = {
   // The scoreboard, the two teams, the squares of the rounds, the abilities and the feed of the round have no step: they
   // speak for themselves.
   'match:board':[
+    {el:'.buys',title:"Round win chance",text:"Every round is a draw, at the odds this bar shows: at 70%, your team wins about 7 in every 10 rounds like it. Equipment sets the base; cards, formation and bonuses add or remove points. Hover over or tap the bar to compare the two teams"},
     {el:'.play-call',title:"Power Play",text:"You get 3 per match. Use one during freezetime to turn the round into a showdown between one of your players and an opponent: whoever wins the showdown wins the round. Save them for rounds that look lost or ones you cannot afford to lose. Your opponent has their own, too"},
-    {el:'.buys',title:"Round win chance",text:"Each team's chance of winning the upcoming round. It starts with their equipment; cards, formation and bonuses add or remove percentage points. Hover over the bar or tap it to compare both teams"},
     {el:'.controls',title:"Pace",text:"Start round begins the round; during play, the same button pauses it. Speed controls are beside it"},
     {el:'.squad.us .cr',more:true,title:"Credits",text:"Each player pays for their own weapon, shields and abilities. A round pays 3,000 credits for a win and 1,900 to 2,900 for a loss, plus 200 per kill. Survivors keep their weapons"},
     {el:'.buys p',more:true,title:"Buy types",text:"Each team chooses its own buy: save credits in a round that looks lost, or spend everything when it can turn the round. Full: at least four players with rifles. Force Buy: spent everything but could not fully gear up. Partial and Eco: saved credits for the next round"},
@@ -85,7 +85,7 @@ export const TOURS = {
     {el:'.band',title:"Statistics",text:"What your team has done across all runs in both modes"}
   ],
   team:[
-    {el:'.crest-stage',title:"Your team crest",text:"Design your team crest: it appears on the scoreboard and in your result image. Each choice takes effect immediately"}
+    {el:'.crest-stage',title:"Your team crest",text:"Design your team crest: it appears on the scoreboard and in your result image"}
   ],
   feats:[
     {el:'.feat',title:"Achievements",text:"When you earn an achievement, its symbol lights up and the date is recorded. Achievements give no coins or bonuses: they're for bragging rights"}

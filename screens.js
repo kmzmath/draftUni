@@ -1,15 +1,15 @@
 // As telas do jogo. Cada função recebe o contexto (base, run, partida, estado de interface) e devolve HTML.
 // As telas mostram dados e ações; as explicações ficam no tutorial (tour.js).
-import * as E from './engine.js?v=0a83137a2f';
-import * as C from './campaign.js?v=0a83137a2f';
-import {previewChange} from './impact.js?v=0a83137a2f';
-import {FREEZE_OPTIONS,freezeClock} from './pace.js?v=0a83137a2f';
-import {albumSummary,cardStatus} from './album.js?v=0a83137a2f';
-import * as A from './achievements.js?v=0a83137a2f';
-import * as ST from './stats.js?v=0a83137a2f';
-import * as B from './abilities.js?v=0a83137a2f';
-import * as K from './crest.js?v=0a83137a2f';
-import {esc,num,signed,statText,statLabel,meter,stats,tierOf,roleKey,roleIcon,roleTag,formationIcon,achievementIcon,agentIcon,abilityIcon,agentChip,coin,cardArt,teamColor,teamInfo,teamLogo,teamFlag,teamMark,roundIcon,brandArt,mapFor,cutout,hasPhoto,mug,weapon,ticker,STAT_HELP} from './ui.js?v=0a83137a2f';
+import * as E from './engine.js?v=cab5f91a2f';
+import * as C from './campaign.js?v=cab5f91a2f';
+import {previewChange} from './impact.js?v=cab5f91a2f';
+import {FREEZE_OPTIONS,freezeClock} from './pace.js?v=cab5f91a2f';
+import {albumSummary,cardStatus} from './album.js?v=cab5f91a2f';
+import * as A from './achievements.js?v=cab5f91a2f';
+import * as ST from './stats.js?v=cab5f91a2f';
+import * as B from './abilities.js?v=cab5f91a2f';
+import * as K from './crest.js?v=cab5f91a2f';
+import {esc,num,signed,statText,statLabel,meter,stats,tierOf,roleKey,roleIcon,roleTag,formationIcon,achievementIcon,agentIcon,abilityIcon,agentChip,coin,cardArt,teamColor,teamInfo,teamLogo,teamFlag,teamMark,roundIcon,brandArt,mapFor,cutout,hasPhoto,mug,weapon,ticker,STAT_HELP} from './ui.js?v=cab5f91a2f';
 
 const plural = (n,one,many)=>`${n} ${n===1?one:many}`;
 const names = list=>list.map(p=>esc(p.name)).join(list.length===2?' e ':', ');
@@ -113,7 +113,7 @@ function facts(player,pool,others) {
   const owned=pool.includes(player.comfort),fits=pool.filter(agent=>E.familiarity(player,agent).penalty===0);
   const mates=others.filter(p=>p.team===player.team&&p.id!==player.id);
   return `<ul class="facts">
-    <li class="${owned?'good':'muted'}">${agentChip(player.comfort)}<span>${owned?'Possui contrato!':'sem contrato'}</span></li>
+    <li class="${owned?'good':'muted'}">${agentChip(player.comfort)}<span class="deal" role="img" aria-label="${owned?'com contrato':'sem contrato'}"><i>${owned?'✓':'✕'}</i><b>contrato</b></span></li>
     <li class="${fits.length?'':'bad'}">${roleTag(player.role)}<span>${fits.length?fits.map(esc).join(', '):'sem agente'}</span></li>
     ${mates.length?`<li class="good">Equipe de ${names(mates)}</li>`:''}</ul>`;
 }
@@ -459,7 +459,8 @@ function feed(view) {
     <ol class="kills">${view.kills.map((k,i)=>`<li class="${k.team?'them':'us'} ${i===view.fresh?'new':''}"><b>${esc(k.killerName)}</b>${weapon(k.weapon,{label:false})}<b>${esc(k.victimName)}</b></li>`).join('')}</ol></section>`;
 }
 // One line of controls, always in the same place: the Jogada de Efeito (alive only during the freezetime, when it
-// pulses), one button that starts the round or pauses it, the speed, and the freezetime settings behind Ajustes.
+// pulses), one button that starts the round or pauses it, the speed, and, behind Ajustes, the freezetime, the sound
+// and the way out of the match.
 function controls(ctx,view) {
   const ui=ctx.ui,prefs=ctx.prefs,m=ctx.match,left=view.plays[0],freeze=ui.freeze,between=!view.playing&&!m.pending;
   // (a play of the rival's on the round about to start: there is none of yours to call on it, and the place says so)
@@ -473,9 +474,11 @@ function controls(ctx,view) {
     <button class="btn flow ${freeze?'start':ui.paused?'primary':''}" data-action="${freeze?'start-round':'pause'}" ${layered?'disabled':''}>${freeze?'<span>Começar<span class="wide"> round</span></span>':ui.paused?'Retomar':'Pausar'}</button>
     <div class="speed" role="group" aria-label="Velocidade">${[1,2,4].map(s=>`<button data-action="speed" data-id="${s}" aria-pressed="${ui.speed===s}">${s}x</button>`).join('')}</div>
     <div class="settings"><button class="btn gear" data-action="settings" aria-expanded="${!!ui.settings}">Ajustes</button>
-      ${ui.settings?`<div class="settings-pop" role="group" aria-label="Freezetime antes de cada round"><p class="label">Freezetime</p>
+      ${ui.settings?`<div class="settings-pop" role="group" aria-label="Ajustes"><p class="label">Freezetime</p>
         <button class="auto" data-action="freeze-auto" aria-pressed="${prefs.freezeAuto}">Automático</button>
-        <div class="speed">${FREEZE_OPTIONS.map(s=>`<button data-action="freeze-time" data-id="${s}" aria-pressed="${prefs.freeze===s}" ${prefs.freezeAuto?'':'disabled'}>${s}s</button>`).join('')}</div></div>`:''}</div>
+        <div class="speed" role="group" aria-label="Freezetime antes de cada round">${FREEZE_OPTIONS.map(s=>`<button data-action="freeze-time" data-id="${s}" aria-pressed="${prefs.freeze===s}" ${prefs.freezeAuto?'':'disabled'}>${s}s</button>`).join('')}</div>
+        <p class="label">Partida</p>${soundSwitch(ctx)}
+        <button class="auto" data-action="leave-match">Sair da partida</button></div>`:''}</div>
   </section>`;
 }
 function moment(ctx) {
@@ -680,8 +683,8 @@ export function feats(ctx) {
         got[a.id]?`<em class="sr-only">Conquistada em</em><small>${C.dayLabel(got[a.id])}</small>`:'<em class="sr-only">Ainda não conquistada</em>'}</div></li>`).join('')}</ul></section>`;}).join('')}</div>`;
 }
 // ---------- Seu time ----------
-// The workshop of the crest: the mark in use and the name on one side, the pieces on the other. Every choice counts at
-// once. Each piece is drawn on the crest as it is, so what is chosen is what is seen; a team with no crest yet sees
+// The workshop of the crest: the mark in use and the name on one side, the pieces on the other. Every choice is kept
+// at once; Salvar, always in sight at the bottom, says so and goes back to the home. Each piece is drawn on the crest as it is, so what is chosen is what is seen; a team with no crest yet sees
 // the pieces on the starting design, and the first one it picks makes the crest.
 const CREST_TABS = {shape:'Formato',pattern:'Padrão',sign:'Adorno',colors:'Cores'};
 const CREST_PARTS = {shape:K.SHAPES,pattern:K.PATTERNS,sign:K.SIGNS};
@@ -697,20 +700,21 @@ export function team(ctx) {
     `<button class="crest-option" data-action="crest-set" data-id="${tab}:${key}" aria-pressed="${pressed(tab,key)}" aria-label="${CREST_TABS[tab]}: ${each.name}" data-tip="${each.name}">${K.crestSvg({...draft,[tab]:key},{name})}</button>`).join('')}</div>`:'';
   const colors=CREST_COLORS[tab].map(slot=>`<div class="crest-color"><p class="label">Cor do ${SLOT_NAMES[slot].toLowerCase()}</p><div class="crest-swatches">${Object.entries(K.COLORS).map(([key,each])=>
     `<button class="crest-swatch" data-action="crest-set" data-id="${slot}:${key}" aria-pressed="${pressed(slot,key)}" aria-label="${SLOT_NAMES[slot]}: ${each.name}" data-tip="${each.name}" style="--c:${each.hex}"></button>`).join('')}</div></div>`).join('');
-  return `${backHome()}${band('Seu time','Escudo','','compact')}
+  return `${band('Seu time','Escudo','','compact')}
   <div class="workshop">
     <section class="crest-stage">
       <div class="crest-view">${ourCrest(ctx)}</div>
       <label class="team-name"><span>Nome do time</span><input data-input="team" value="${esc(name)}" maxlength="24" placeholder="Nome do time" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>
-      <div class="crest-actions"><button class="btn primary" data-action="crest-random">Sortear</button><button class="btn" data-action="crest-reset"${mine?'':' disabled'}>Marca da Univavá</button></div>
+      <div class="crest-actions"><button class="btn" data-action="crest-random">Sortear</button><button class="btn" data-action="crest-reset"${mine?'':' disabled'}>Marca da Univavá</button></div>
     </section>
     <section class="crest-parts">
       <div class="album-filters crest-tabs" role="group" aria-label="Peças do escudo">${Object.entries(CREST_TABS).map(([key,label])=>`<button data-action="crest-tab" data-id="${key}" aria-pressed="${key===tab}">${label}</button>`).join('')}</div>
       ${pieces}${colors}
     </section>
-  </div>`;
+  </div>
+  <div class="crest-save"><button class="btn primary big" data-action="crest-save">Salvar</button></div>`;
 }
-export const featBanner = id=>`${achievementIcon(id)}<span><small>Conquista</small><b>${A.BY_ID[id].name}</b></span>`;
+export const featBanner = id=>`${achievementIcon(id)}<span><small>Conquista</small><b>${A.BY_ID[id].name}</b><em>${A.BY_ID[id].text}</em></span>`;
 
 // ---------- Estatísticas ----------
 // What the team did over all its runs, in four tabs. Every list is a table, so that a number is never read for
@@ -815,7 +819,7 @@ export function agentPicker(ctx,playerId,previewAgent=null) {
       <small>${agent===slot.agent?'Escalado':holder?`Troca com ${esc(holder.player.name)}`:'Livre'}</small></button></li>`;});
   return `${dialogHead(`Agente de ${esc(p.name)}`,'Escolha e compare')}<div class="agent-preview"><ul class="agent-list" data-scroll="agents">${rows.join('')}</ul>
       <div class="agent-side">${cardArt(p,{effective:impact.after.players.find(s=>s.id===playerId).value})}${impactPanel(impact,[playerId])}</div></div>
-    <div class="dialog-actions"><button class="btn primary" data-action="set-agent" data-id="${p.id}" data-agent="${selected}" ${selected===slot.agent?'disabled':''}>Aplicar ${esc(selected)}</button><button class="btn" data-action="close">Cancelar</button></div>`;
+    <div class="dialog-actions"><button class="btn" data-action="close">Cancelar</button><button class="btn primary" data-action="set-agent" data-id="${p.id}" data-agent="${selected}" ${selected===slot.agent?'disabled':''}>Aplicar ${esc(selected)}</button></div>`;
 }
 // Swapping a starter with a reserve: who leaves, who comes in (already with the agent and the overall he will have),
 // and what it does to the team.
@@ -827,13 +831,13 @@ export function swapDialog(ctx,id,other){
   return `${dialogHead('Escalação','Confirmar troca?')}
     <div class="swap-cards">${side(impact.before.players.find(p=>p.id===out),'Sai','out')}<i aria-hidden="true">→</i>${side(impact.after.players.find(p=>p.id===into),'Entra','in')}</div>
     ${impactPanel(impact,[out,into])}
-    <div class="dialog-actions"><button class="btn primary" data-action="confirm-swap" data-id="${id}" data-other="${other}" autofocus>Confirmar troca</button><button class="btn" data-action="close">Cancelar</button></div>`;
+    <div class="dialog-actions"><button class="btn" data-action="close">Cancelar</button><button class="btn primary" data-action="confirm-swap" data-id="${id}" data-other="${other}" autofocus>Confirmar troca</button></div>`;
 }
 export function saleDialog(ctx,id){
   const p=ctx.db.byId.get(id);
   return `${dialogHead('Venda de carta',esc(p.name))}${impactPanel(previewChange(ctx.run,ctx.db,{type:'sell',id}))}
     <p class="sale-wallet">Saldo: ${coin(ctx.run.coins)} → ${coin(ctx.run.coins+C.sellValue(p,ctx.run))}</p>
-    <div class="dialog-actions"><button class="btn primary" data-action="confirm-sell" data-id="${id}" autofocus>Vender ${coin(C.sellValue(p,ctx.run))}</button><button class="btn" data-action="close">Cancelar</button></div>`;
+    <div class="dialog-actions"><button class="btn" data-action="close">Cancelar</button><button class="btn primary" data-action="confirm-sell" data-id="${id}" autofocus>Vender ${coin(C.sellValue(p,ctx.run))}</button></div>`;
 }
 // The guide to the formations: every one that exists, how it is put together and what it gives. It is read from the
 // same data the match uses, and marks the one the team has right now.
@@ -868,7 +872,7 @@ export function forfeitDialog(ctx){
   const missing=5-ctx.run.lineup.length;
   return `${dialogHead(esc(C.nextMatchLabel(ctx.run)),'Perder por W.O.?')}
     <p>${missing===1?'Falta 1 titular':`Faltam ${missing} titulares`}. Sem cinco, a partida é uma derrota automática e não paga moedas</p>
-    <div class="dialog-actions"><button class="btn danger" data-action="confirm-forfeit">Confirmar W.O.</button><button class="btn" data-action="close" autofocus>Voltar ao elenco</button></div>`;
+    <div class="dialog-actions"><button class="btn" data-action="close" autofocus>Voltar ao elenco</button><button class="btn danger" data-action="confirm-forfeit">Confirmar W.O.</button></div>`;
 }
 export function compareDialog(ctx,id,targetId=null){
   const {run,db}=ctx,candidate=db.byId.get(id),lineup=C.lineupSlots(run,db);
@@ -881,7 +885,7 @@ export function compareDialog(ctx,id,targetId=null){
     <label class="compare-picker">Comparar no lugar de<select data-action="compare-target" data-id="${id}" aria-label="Titular para comparar">${lineup.map(s=>`<option value="${s.player.id}" ${s===target?'selected':''}>${esc(s.player.name)} · ${esc(s.agent)}</option>`).join('')}</select></label>
     <div class="card-comparison"><figure>${cardArt(target.player)}<figcaption>Seu titular · ${esc(target.player.name)}</figcaption></figure><table class="impact-table"><thead><tr><th>Atributo</th><th>Seu titular</th><th>Oferta</th></tr></thead><tbody>${statsRows}</tbody></table><figure>${cardArt(candidate)}<figcaption>Oferta · ${esc(candidate.name)}</figcaption></figure></div>
     ${impactPanel(impact)}
-    <div class="dialog-actions"><button class="btn primary" data-action="buy-player" data-id="${id}" ${blocked?'disabled':''}>${buyLabel('Comprar',price,blocked)}</button><button class="btn" data-action="close">Fechar</button></div>`;
+    <div class="dialog-actions"><button class="btn" data-action="close">Fechar</button><button class="btn primary" data-action="buy-player" data-id="${id}" ${blocked?'disabled':''}>${buyLabel('Comprar',price,blocked)}</button></div>`;
 }
 // The preparation of the next match: what the coins still buy when the roster has nothing left to buy. Three things
 // for this match alone, each with its price or with what was already bought; and the individual training, which stays
@@ -952,7 +956,7 @@ export function confirmQuitDaily(ctx) {
   const run=ctx.slots.daily;
   return `${dialogHead(`Desafio #${C.dailyNumber(run.daily)} · ${C.dayLabel(run.daily)}`,'Desistir do desafio?')}
     <p>O desafio deste dia termina onde está e não pode ser jogado de novo</p>
-    <div class="dialog-actions"><button class="btn danger" data-action="confirm-daily-quit">Desistir</button><button class="btn" data-action="close" autofocus>Continuar jogando</button></div>`;
+    <div class="dialog-actions"><button class="btn" data-action="close" autofocus>Continuar jogando</button><button class="btn danger" data-action="confirm-daily-quit">Desistir</button></div>`;
 }
 // The períodos of the traditional mode, chosen when a run starts: one row for each, with the rule it adds to the ones
 // before it. The chosen one and every one under it are in force; the ones still closed are there too, out of reach.
@@ -965,7 +969,7 @@ export function periodDialog(ctx,picked) {
   return `${dialogHead('Modo tradicional','Períodos')}
     <ol class="periods" aria-label="Período da run">${row(0,C.periodName(0))}${C.LADDER.map((step,i)=>row(i+1,step.text)).join('')}</ol>
     ${going?'<p class="period-note">A run atual será abandonada</p>':''}
-    <div class="dialog-actions"><button class="btn primary" data-action="start-period" data-id="${chosen}"${going?'':' autofocus'}>${chosen?`Começar no ${C.periodName(chosen)}`:`Começar como ${C.periodName(0)}`}</button><button class="btn" data-action="close"${going?' autofocus':''}>${going?'Continuar a atual':'Cancelar'}</button></div>`;
+    <div class="dialog-actions"><button class="btn" data-action="close"${going?' autofocus':''}>${going?'Continuar a atual':'Cancelar'}</button><button class="btn primary" data-action="start-period" data-id="${chosen}"${going?'':' autofocus'}>${chosen?`Começar no ${C.periodName(chosen)}`:`Começar como ${C.periodName(0)}`}</button></div>`;
 }
 // The rules in force on the run on screen: the ones of its período and of every one before it.
 export function periodRules(run) {
@@ -976,5 +980,5 @@ export function periodRules(run) {
 export function confirmNewRun() {
   return `${dialogHead('Run em andamento','Começar outra run?')}
     <p>A run atual será abandonada</p>
-    <div class="dialog-actions"><button class="btn primary" data-action="confirm-new-run">Abandonar e começar outra</button><button class="btn" data-action="close" autofocus>Continuar a atual</button></div>`;
+    <div class="dialog-actions"><button class="btn" data-action="close" autofocus>Continuar a atual</button><button class="btn primary" data-action="confirm-new-run">Abandonar e começar outra</button></div>`;
 }

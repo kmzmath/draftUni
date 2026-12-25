@@ -1,19 +1,19 @@
 // Estado, ações e ciclo de renderização. As regras ficam em engine.js e campaign.js; as telas, em screens.js.
-import * as E from './engine.js?v=0a83137a2f';
-import * as C from './campaign.js?v=0a83137a2f';
-import * as S from './screens.js?v=0a83137a2f';
-import {$,esc,useBase,useArt,num,outsideBox} from './ui.js?v=0a83137a2f';
-import {startTour,closeTour,tourOpen} from './tour.js?v=0a83137a2f';
-import {PACE,FREEZE_DEFAULT,cleanFreeze,savedFreezeAuto,beforeRound,playbackBeat,callBeat,freezeClock,openingKills} from './pace.js?v=0a83137a2f';
-import {stamp,cleanAlbum} from './album.js?v=0a83137a2f';
-import {initTips,refreshTips} from './tip.js?v=0a83137a2f';
-import {shareModel,copyShareImage} from './share.js?v=0a83137a2f';
-import {staleSave,stampSave} from './save.js?v=0a83137a2f';
-import * as A from './achievements.js?v=0a83137a2f';
-import * as ST from './stats.js?v=0a83137a2f';
-import {runningBuild,readBuild,buildAddress,cleanAddress,shouldSwitch,VERSION_FILE,ASK_EVERY} from './version.js?v=0a83137a2f';
-import {playChime} from './sound.js?v=0a83137a2f';
-import * as K from './crest.js?v=0a83137a2f';
+import * as E from './engine.js?v=cab5f91a2f';
+import * as C from './campaign.js?v=cab5f91a2f';
+import * as S from './screens.js?v=cab5f91a2f';
+import {$,esc,useBase,useArt,num,outsideBox} from './ui.js?v=cab5f91a2f';
+import {startTour,closeTour,tourOpen} from './tour.js?v=cab5f91a2f';
+import {PACE,FREEZE_DEFAULT,cleanFreeze,savedFreezeAuto,beforeRound,playbackBeat,callBeat,freezeClock,openingKills} from './pace.js?v=cab5f91a2f';
+import {stamp,cleanAlbum} from './album.js?v=cab5f91a2f';
+import {initTips,refreshTips} from './tip.js?v=cab5f91a2f';
+import {shareModel,copyShareImage} from './share.js?v=cab5f91a2f';
+import {staleSave,stampSave} from './save.js?v=cab5f91a2f';
+import * as A from './achievements.js?v=cab5f91a2f';
+import * as ST from './stats.js?v=cab5f91a2f';
+import {runningBuild,readBuild,buildAddress,cleanAddress,shouldSwitch,VERSION_FILE,ASK_EVERY} from './version.js?v=cab5f91a2f';
+import {playChime} from './sound.js?v=cab5f91a2f';
+import * as K from './crest.js?v=cab5f91a2f';
 
 const RUN_KEY='univava:run',DAILY_KEY='univava:daily',CAREER_KEY='univava:career',PREFS_KEY='univava:prefs',ALBUM_KEY='univava:album',FEATS_KEY='univava:feats',STATS_KEY='univava:stats',RIVALS_KEY='univava:rivals';
 const KEYS={free:RUN_KEY,daily:DAILY_KEY},NOTICE_KEY='univava:notice',SWITCH_KEY='univava:build',PLACE_KEY='univava:place';
@@ -127,11 +127,11 @@ function nextFeat(){
   // the banner comes in again for each one, with its sound
   el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
   if(!prefs.mute)playChime();
-  featTimer=setTimeout(nextFeat,featQueue.length?2400:3600);
+  featTimer=setTimeout(nextFeat,featQueue.length?4000:5000);
 }
 function celebrate(ids){
   featQueue.push(...ids);
-  announce(`${ids.length>1?'Conquistas':'Conquista'}: ${ids.map(id=>A.BY_ID[id].name).join(', ')}.`);
+  announce(`${ids.length>1?'Conquistas':'Conquista'}: ${ids.map(id=>`${A.BY_ID[id].name}. ${A.BY_ID[id].text}`).join('. ')}.`);
   if(!featTimer)nextFeat();
 }
 // Marks what a moment brought (`ids`) together with whatever the game as it stands proves by now (the lineup, the
@@ -423,8 +423,10 @@ const actions={
   album(){ctx.screen='album';},
   feats(){ctx.screen='feats';},
   career(){ctx.screen='career';ctx.ui.rivalsAll=false;},
-  // The workshop of the crest. Every choice is the team's mark at once, here and in every run.
+  // The workshop of the crest. Every choice is the team's mark at once, here and in every run: Salvar only says so
+  // and leaves.
   team(){ctx.screen='team';},
+  'crest-save'(){actions.home();toast('Escudo salvo');},
   'crest-tab'(id){ctx.ui.crestTab=id;},
   'crest-set'(id){const [part,key]=id.split(':');keepCrest(K.cleanCrest({...(ctx.crest||K.DEFAULT_CREST),[part]:key}));},
   'crest-random'(){keepCrest(K.randomCrest());},
@@ -546,6 +548,8 @@ const actions={
   // Ends the freezetime: the round starts now, without a play.
   'start-round'(){if(betweenRounds()&&!ctx.ui.paused){clearTimeout(timer);step();}return false;},
   settings(){ctx.ui.settings=!ctx.ui.settings;},
+  // The match is already saved round by round (run.live): Continuar run comes back to it, as a reload does.
+  'leave-match'(){actions.home();toast('Partida salva');},
   'freeze-auto'(){prefs.freezeAuto=!prefs.freezeAuto;prefs.freezeSet=true;store(PREFS_KEY,prefs);schedule();},
   'freeze-time'(id){prefs.freeze=cleanFreeze(Number(id));store(PREFS_KEY,prefs);schedule();},
   // The speed is about what happens inside a round. A freezetime that is counting keeps counting from where it is.
@@ -686,7 +690,7 @@ async function init(){
   checkBuild();
   if(BUILD&&new URL(location.href).searchParams.has('v'))history.replaceState(null,'',cleanAddress(location.href));
   try{
-    const response=await fetch('players.json?v=0a83137a2f');
+    const response=await fetch('players.json?v=cab5f91a2f');
     if(!response.ok)throw new Error('O arquivo de jogadores não respondeu');
     ctx.db=C.indexDb(await response.json());
   }catch(error){
@@ -697,7 +701,7 @@ async function init(){
   useBase(ctx.db.players);
   initTips();
   // Brand art is optional: without assets.json the game draws its own glyphs.
-  try{const art=await fetch('assets.json?v=0a83137a2f');if(art.ok)useArt(await art.json());}catch{/* drawn fallbacks */}
+  try{const art=await fetch('assets.json?v=cab5f91a2f');if(art.ok)useArt(await art.json());}catch{/* drawn fallbacks */}
   ctx.showcase=E.shuffle(ctx.db.players.filter(p=>p.photo&&p.ovr>=86)).slice(0,5);
   readCareer();
   const saved_prefs=load(PREFS_KEY)||{};
