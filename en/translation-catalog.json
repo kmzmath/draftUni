@@ -2055,18 +2055,13 @@
     "file": "engine.js"
   },
   {
-    "before": "ENTRADA",
-    "after": "ENTRY",
-    "file": "engine.js"
-  },
-  {
     "before": "Abra o bombsite",
     "after": "Open up the site",
     "file": "engine.js"
   },
   {
-    "before": "Alguém tem que entrar",
-    "after": "Someone has to go in",
+    "before": "Quem entra primeiro?",
+    "after": "Who goes in first?",
     "file": "engine.js"
   },
   {
@@ -2075,7 +2070,7 @@
     "file": "engine.js"
   },
   {
-    "before": "EXECUÇÃO",
+    "before": "EXEC",
     "after": "EXECUTE",
     "file": "engine.js"
   },
@@ -2105,8 +2100,8 @@
     "file": "engine.js"
   },
   {
-    "before": "Segure até detonar",
-    "after": "Hold until it blows",
+    "before": "Spike plantada, agora segura",
+    "after": "Spike planted, now hold it",
     "file": "engine.js"
   },
   {
@@ -2150,8 +2145,8 @@
     "file": "engine.js"
   },
   {
-    "before": "DUELO",
-    "after": "DUEL",
+    "before": "X1",
+    "after": "1V1",
     "file": "engine.js"
   },
   {
@@ -2167,11 +2162,6 @@
   {
     "before": "Quem atira primeiro?",
     "after": "Who shoots first?",
-    "file": "engine.js"
-  },
-  {
-    "before": "CLUTCH 1 x 1",
-    "after": "1v1 CLUTCH",
     "file": "engine.js"
   },
   {

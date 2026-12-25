@@ -1,15 +1,15 @@
 // As telas do jogo. Cada função recebe o contexto (base, run, partida, estado de interface) e devolve HTML.
 // As telas mostram dados e ações; as explicações ficam no tutorial (tour.js).
-import * as E from './engine.js?v=cab5f91a2f';
-import * as C from './campaign.js?v=cab5f91a2f';
-import {previewChange} from './impact.js?v=cab5f91a2f';
-import {FREEZE_OPTIONS,freezeClock} from './pace.js?v=cab5f91a2f';
-import {albumSummary,cardStatus} from './album.js?v=cab5f91a2f';
-import * as A from './achievements.js?v=cab5f91a2f';
-import * as ST from './stats.js?v=cab5f91a2f';
-import * as B from './abilities.js?v=cab5f91a2f';
-import * as K from './crest.js?v=cab5f91a2f';
-import {esc,num,signed,statText,statLabel,meter,stats,tierOf,roleKey,roleIcon,roleTag,formationIcon,achievementIcon,agentIcon,abilityIcon,agentChip,coin,cardArt,teamColor,teamInfo,teamLogo,teamFlag,teamMark,roundIcon,brandArt,mapFor,cutout,hasPhoto,mug,weapon,ticker,STAT_HELP} from './ui.js?v=cab5f91a2f';
+import * as E from './engine.js?v=02e56020ef';
+import * as C from './campaign.js?v=02e56020ef';
+import {previewChange} from './impact.js?v=02e56020ef';
+import {FREEZE_OPTIONS,freezeClock} from './pace.js?v=02e56020ef';
+import {albumSummary,cardStatus} from './album.js?v=02e56020ef';
+import * as A from './achievements.js?v=02e56020ef';
+import * as ST from './stats.js?v=02e56020ef';
+import * as B from './abilities.js?v=02e56020ef';
+import * as K from './crest.js?v=02e56020ef';
+import {esc,num,signed,statText,statLabel,meter,stats,tierOf,roleKey,roleIcon,roleTag,formationIcon,achievementIcon,agentIcon,abilityIcon,agentChip,coin,cardArt,teamColor,teamInfo,teamLogo,teamFlag,teamMark,roundIcon,brandArt,mapFor,cutout,hasPhoto,mug,weapon,ticker,STAT_HELP} from './ui.js?v=02e56020ef';
 
 const plural = (n,one,many)=>`${n} ${n===1?one:many}`;
 const names = list=>list.map(p=>esc(p.name)).join(list.length===2?" and ":', ');

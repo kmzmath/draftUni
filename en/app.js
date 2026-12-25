@@ -1,19 +1,19 @@
 // Estado, ações e ciclo de renderização. As regras ficam em engine.js e campaign.js; as telas, em screens.js.
-import * as E from './engine.js?v=cab5f91a2f';
-import * as C from './campaign.js?v=cab5f91a2f';
-import * as S from './screens.js?v=cab5f91a2f';
-import {$,esc,useBase,useArt,num,outsideBox} from './ui.js?v=cab5f91a2f';
-import {startTour,closeTour,tourOpen} from './tour.js?v=cab5f91a2f';
-import {PACE,FREEZE_DEFAULT,cleanFreeze,savedFreezeAuto,beforeRound,playbackBeat,callBeat,freezeClock,openingKills} from './pace.js?v=cab5f91a2f';
-import {stamp,cleanAlbum} from './album.js?v=cab5f91a2f';
-import {initTips,refreshTips} from './tip.js?v=cab5f91a2f';
-import {shareModel,copyShareImage} from './share.js?v=cab5f91a2f';
-import {staleSave,stampSave} from './save.js?v=cab5f91a2f';
-import * as A from './achievements.js?v=cab5f91a2f';
-import * as ST from './stats.js?v=cab5f91a2f';
-import {runningBuild,readBuild,buildAddress,cleanAddress,shouldSwitch,VERSION_FILE,ASK_EVERY} from './version.js?v=cab5f91a2f';
-import {playChime} from './sound.js?v=cab5f91a2f';
-import * as K from './crest.js?v=cab5f91a2f';
+import * as E from './engine.js?v=02e56020ef';
+import * as C from './campaign.js?v=02e56020ef';
+import * as S from './screens.js?v=02e56020ef';
+import {$,esc,useBase,useArt,num,outsideBox} from './ui.js?v=02e56020ef';
+import {startTour,closeTour,tourOpen} from './tour.js?v=02e56020ef';
+import {PACE,FREEZE_DEFAULT,cleanFreeze,savedFreezeAuto,beforeRound,playbackBeat,callBeat,freezeClock,openingKills} from './pace.js?v=02e56020ef';
+import {stamp,cleanAlbum} from './album.js?v=02e56020ef';
+import {initTips,refreshTips} from './tip.js?v=02e56020ef';
+import {shareModel,copyShareImage} from './share.js?v=02e56020ef';
+import {staleSave,stampSave} from './save.js?v=02e56020ef';
+import * as A from './achievements.js?v=02e56020ef';
+import * as ST from './stats.js?v=02e56020ef';
+import {runningBuild,readBuild,buildAddress,cleanAddress,shouldSwitch,VERSION_FILE,ASK_EVERY} from './version.js?v=02e56020ef';
+import {playChime} from './sound.js?v=02e56020ef';
+import * as K from './crest.js?v=02e56020ef';
 
 const RUN_KEY="univava:en:run",DAILY_KEY="univava:en:daily",CAREER_KEY="univava:en:career",PREFS_KEY="univava:en:prefs",ALBUM_KEY="univava:en:album",FEATS_KEY="univava:en:feats",STATS_KEY="univava:en:stats",RIVALS_KEY="univava:en:rivals";
 const KEYS={free:RUN_KEY,daily:DAILY_KEY},NOTICE_KEY="univava:en:notice",SWITCH_KEY="univava:en:build",PLACE_KEY="univava:en:place";
@@ -690,7 +690,7 @@ async function init(){
   checkBuild();
   if(BUILD&&new URL(location.href).searchParams.has('v'))history.replaceState(null,'',cleanAddress(location.href));
   try{
-    const response=await fetch('players.json?v=cab5f91a2f');
+    const response=await fetch('players.json?v=02e56020ef');
     if(!response.ok)throw new Error("The player data file did not respond");
     ctx.db=C.indexDb(await response.json());
   }catch(error){
@@ -701,7 +701,7 @@ async function init(){
   useBase(ctx.db.players);
   initTips();
   // Brand art is optional: without assets.json the game draws its own glyphs.
-  try{const art=await fetch('assets.json?v=cab5f91a2f');if(art.ok)useArt(await art.json());}catch{/* drawn fallbacks */}
+  try{const art=await fetch('assets.json?v=02e56020ef');if(art.ok)useArt(await art.json());}catch{/* drawn fallbacks */}
   ctx.showcase=E.shuffle(ctx.db.players.filter(p=>p.photo&&p.ovr>=86)).slice(0,5);
   readCareer();
   const saved_prefs=load(PREFS_KEY)||{};

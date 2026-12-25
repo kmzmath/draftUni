@@ -1,6 +1,6 @@
 // Componentes de interface compartilhados pelas telas. Tudo aqui devolve HTML em texto.
-import * as E from './engine.js?v=cab5f91a2f';
-import {abilityKey} from './abilities.js?v=cab5f91a2f';
+import * as E from './engine.js?v=02e56020ef';
+import {abilityKey} from './abilities.js?v=02e56020ef';
 
 export const $ = selector=>document.querySelector(selector);
 export const esc = value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

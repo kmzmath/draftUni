@@ -1,5 +1,5 @@
 // Regras puras do jogo: draft, sinergia, formação e simulação da partida. Sem DOM.
-import {ABILITIES,buyAbilities,utilityCost,ultValue} from './abilities.js?v=cab5f91a2f';
+import {ABILITIES,buyAbilities,utilityCost,ultValue} from './abilities.js?v=02e56020ef';
 export const ROLES = ['Duelista','Iniciador','Controlador','Sentinela'];
 export const AGENTS = Object.fromEntries(Object.entries({
   Duelista:['Jett','Phoenix','Raze','Neon','Reyna','Yoru','Iso','Waylay'],
@@ -309,13 +309,13 @@ export const isOvertime=round=>round>24;
 // dele em rounds sorteados. EVENT_TYPES são os confrontos possíveis; when: lado em que cada um pode acontecer; titles:
 // as frases com que ele se anuncia, uma por jogada.
 export const EVENT_TYPES={
-  entry:{label:'ENTRADA',titles:['Abra o bombsite','Alguém tem que entrar','Ganhe o primeiro espaço'],stats:['kpr','kast'],when:'Ataque'},
-  execute:{label:'EXECUÇÃO',titles:['Faça a execução encaixar','Todo mundo junto no bomb','É agora ou nunca'],stats:['apr','kast'],when:'Ataque'},
-  postplant:{label:'PÓS-PLANT',titles:['A spike está no chão','Segure até detonar','O tempo está do seu lado'],stats:['acs','mpr'],when:'Ataque'},
+  entry:{label:'ENTRY',titles:['Abra o bombsite','Quem entra primeiro?','Ganhe o primeiro espaço'],stats:['kpr','kast'],when:'Ataque'},
+  execute:{label:'EXEC',titles:['Faça a execução encaixar','Todo mundo junto no bomb','É agora ou nunca'],stats:['apr','kast'],when:'Ataque'},
+  postplant:{label:'PÓS-PLANT',titles:['A spike está no chão','Spike plantada, agora segura','O tempo está do seu lado'],stats:['acs','mpr'],when:'Ataque'},
   anchor:{label:'ÂNCORA',titles:['Não entregue o bombsite','Daqui ninguém passa','Segure até a ajuda chegar'],stats:['kast','mpr'],when:'Defesa'},
   retake:{label:'RETAKE',titles:['Ainda dá para retomar','A spike não pode detonar','Bora retomar o bomb'],stats:['apr','swing'],when:'Defesa'},
-  duel:{label:'DUELO',titles:['Um ângulo, dois jogadores','Mira contra mira','Quem atira primeiro?'],stats:['acs','kpr'],when:null},
-  clutch:{label:'CLUTCH 1 x 1',titles:['Um jogador. Um round','Só sobrou você','Todo mundo assistindo'],stats:['swing','mpr'],when:null}
+  duel:{label:'X1',titles:['Um ângulo, dois jogadores','Mira contra mira','Quem atira primeiro?'],stats:['acs','kpr'],when:null},
+  clutch:{label:'CLUTCH',titles:['Um jogador. Um round','Só sobrou você','Todo mundo assistindo'],stats:['swing','mpr'],when:null}
 };
 export function compareContest(ours,theirs,keys,ownOvr,enemyOvr,random=Math.random,{edge=false}={}){
   let own=0,enemy=0;

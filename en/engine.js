@@ -1,5 +1,5 @@
 // Regras puras do jogo: draft, sinergia, formação e simulação da partida. Sem DOM.
-import {ABILITIES,buyAbilities,utilityCost,ultValue} from './abilities.js?v=cab5f91a2f';
+import {ABILITIES,buyAbilities,utilityCost,ultValue} from './abilities.js?v=02e56020ef';
 export const ROLES = ["Duelist","Initiator","Controller","Sentinel"];
 export const AGENTS = Object.fromEntries(Object.entries({
   Duelist:['Jett','Phoenix','Raze','Neon','Reyna','Yoru','Iso','Waylay'],
@@ -309,13 +309,13 @@ export const isOvertime=round=>round>24;
 // dele em rounds sorteados. EVENT_TYPES são os confrontos possíveis; when: lado em que cada um pode acontecer; titles:
 // as frases com que ele se anuncia, uma por jogada.
 export const EVENT_TYPES={
-  entry:{label:"ENTRY",titles:["Open up the site","Someone has to go in","Win the opening space"],stats:['kpr','kast'],when:"Attack"},
+  entry:{label:'ENTRY',titles:["Open up the site","Who goes in first?","Win the opening space"],stats:['kpr','kast'],when:"Attack"},
   execute:{label:"EXECUTE",titles:["Make the execute work","All five onto the site","It's now or never"],stats:['apr','kast'],when:"Attack"},
-  postplant:{label:"POST-PLANT",titles:["The spike is planted","Hold until it blows","Time is on your side"],stats:['acs','mpr'],when:"Attack"},
+  postplant:{label:"POST-PLANT",titles:["The spike is planted","Spike planted, now hold it","Time is on your side"],stats:['acs','mpr'],when:"Attack"},
   anchor:{label:"ANCHOR",titles:["Hold the site","Nobody gets past here","Hold until help arrives"],stats:['kast','mpr'],when:"Defense"},
   retake:{label:'RETAKE',titles:["You can still retake it","The spike can't go off","Let's take the site back"],stats:['apr','swing'],when:"Defense"},
-  duel:{label:"DUEL",titles:["One angle, two players","Crosshair to crosshair","Who shoots first?"],stats:['acs','kpr'],when:null},
-  clutch:{label:"1v1 CLUTCH",titles:["One player. One round","You're the last one left","Everyone is watching"],stats:['swing','mpr'],when:null}
+  duel:{label:"1V1",titles:["One angle, two players","Crosshair to crosshair","Who shoots first?"],stats:['acs','kpr'],when:null},
+  clutch:{label:'CLUTCH',titles:["One player. One round","You're the last one left","Everyone is watching"],stats:['swing','mpr'],when:null}
 };
 export function compareContest(ours,theirs,keys,ownOvr,enemyOvr,random=Math.random,{edge=false}={}){
   let own=0,enemy=0;
